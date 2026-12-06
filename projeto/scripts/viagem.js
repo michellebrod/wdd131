@@ -58,7 +58,7 @@ form.addEventListener("submit", evento => {
 listaFavoritos.addEventListener("click", evento => {
   const botao = evento.target.closest("button[data-remover]");
   if (!botao) return;
-  alternarFavorito(botao.dataset.remover);
+  salvarFavoritos(obterFavoritos().filter(id => id !== botao.dataset.remover));
   renderizarFavoritos();
 });
 document.querySelector("#limpar-favoritos").addEventListener("click", () => {
@@ -67,3 +67,7 @@ document.querySelector("#limpar-favoritos").addEventListener("click", () => {
 });
 renderizarFavoritos();
 carregarPlano();
+window.addEventListener("pageshow", renderizarFavoritos);
+window.addEventListener("storage", evento => {
+  if (evento.key === CHAVE_FAVORITOS || evento.key === null) renderizarFavoritos();
+});
